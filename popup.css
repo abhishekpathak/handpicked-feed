@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1d1d1d;
+  --muted: #666;
+  --line: #e3e3e3;
+  --accent: #0a66c2;
+  --warn-bg: #fff4e5;
+  --warn-fg: #7a4a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #ececec;
+    --muted: #a0a0a0;
+    --line: #3a3a3a;
+    --accent: #70b5f9;
+    --warn-bg: #3d2e12;
+    --warn-fg: #f5d08a;
+  }
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 14px;
+  font: 14px/1.4 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.warning {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-size: 12px;
+}
+
+.empty {
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+li:last-child {
+  border-bottom: 0;
+}
+
+li a {
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+li a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+li.excluded a {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.remove {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.remove:hover {
+  color: #b24020;
+  border-color: #b24020;
+}
+
+.problems {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #b24020;
+  color: #fff;
+  font-size: 12px;
+}
+
+.problems p {
+  margin: 0;
+}
+
+.problems p + p {
+  margin-top: 6px;
+}
+
+.problems button {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+}

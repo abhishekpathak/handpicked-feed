@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  max-width: 640px;
+  margin: 32px auto;
+  padding: 0 16px;
+  font: 15px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  margin-top: 28px;
+  font-size: 17px;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+select,
+button {
+  font: inherit;
+}
+
+select {
+  margin-left: 6px;
+}
+
+button {
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.primary {
+  border-color: #e06c2e;
+  background: #e06c2e;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+pre {
+  padding: 10px;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.15);
+  white-space: pre-wrap;
+  user-select: all;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 4px 14px 4px 0;
+  text-align: left;
+}
+
+tr.fail td {
+  color: #b24020;
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: 12px/1.4 ui-monospace, Menlo, monospace;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Handpicked: limit test</title>
+  <link rel="stylesheet" href="limit-test.css">
+</head>
+<body>
+  <h1>How many people fit in one feed?</h1>
+  <p>
+    Each test opens a feed URL with <strong>N</strong> member IDs: N−1 made-up
+    ones, plus the person you pick below in the <strong>last</strong> position.
+    If LinkedIn honours the whole list, the results show only that person's posts.
+  </p>
+  <p class="muted">
+    Pick someone who posts often. Tests open only when you click, one at a time.
+  </p>
+
+  <label>Real person (last in the list):
+    <select id="probe"></select>
+  </label>
+
+  <section id="current">
+    <h2 id="step-title"></h2>
+    <p id="step-detail" class="muted"></p>
+    <button id="open" type="button" class="primary">Open test in a new tab</button>
+    <p>What did the results show?</p>
+    <div class="answers">
+      <button type="button" data-answer="ok">Only their posts</button>
+      <button type="button" data-answer="no-results">No results</button>
+      <button type="button" data-answer="error">Error page</button>
+      <button type="button" data-answer="others">Other people's posts</button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h2>Result</h2>
+    <p id="verdict"></p>
+    <p>Copy this line back:</p>
+    <pre id="summary"></pre>
+  </section>
+
+  <h2>Real people</h2>
+  <p class="muted">
+    LinkedIn silently drops IDs it can't match to a member, so the tests above
+    only measure URL length. To test real people, paste a JSON list of member
+    IDs, or a feed URL from an earlier test. The person picked above goes last.
+  </p>
+  <textarea id="real-ids" rows="4" placeholder='["ACoA…", "ACoA…"]'></textarea>
+  <label>People in total (including the last one):
+    <input id="real-n" type="number" min="2" max="50" value="50">
+  </label>
+  <p id="real-status" class="muted"></p>
+  <button id="open-real" type="button" class="primary" disabled>Open real-people test</button>
+
+  <h2>Log</h2>
+  <table>
+    <thead><tr><th>N</th><th>URL length</th><th>Result</th></tr></thead>
+    <tbody id="log"></tbody>
+  </table>
+  <p><button id="reset" type="button">Start over</button></p>
+
+  <script src="../lib/feed.js"></script>
+  <script src="limit-test.js"></script>
+</body>
+</html>

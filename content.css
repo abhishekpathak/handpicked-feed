@@ -1,0 +1,67 @@
+.cf-button {
+  display: inline-flex;
+  align-items: center;
+  margin: 4px 0 4px 8px;
+  padding: 6px 16px;
+  min-height: 32px;
+  border: 1px solid #0a66c2;
+  border-radius: 16px;
+  background: transparent;
+  color: #0a66c2;
+  font: 600 16px/20px -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.cf-button:hover:not(:disabled) {
+  background: rgba(10, 102, 194, 0.08);
+  box-shadow: inset 0 0 0 1px #0a66c2;
+}
+
+.cf-button.cf-in-feed {
+  border-color: #057642;
+  color: #057642;
+}
+
+.cf-button.cf-in-feed:hover:not(:disabled) {
+  background: rgba(5, 118, 66, 0.08);
+  box-shadow: inset 0 0 0 1px #057642;
+}
+
+.cf-button.cf-error {
+  border-color: #b24020;
+  color: #b24020;
+  cursor: help;
+}
+
+.cf-button:disabled {
+  opacity: 0.7;
+}
+
+/* Pinned failure alert: deliberately independent of LinkedIn's markup. */
+#handpicked-alert {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #b24020;
+  color: #fff;
+  font: 500 14px/1.4 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+#handpicked-alert button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}

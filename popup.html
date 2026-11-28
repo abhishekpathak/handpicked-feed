@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Handpicked</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Handpicked</h1>
+    <span id="count" class="count"></span>
+  </header>
+
+  <button id="open-feed" class="primary" type="button" disabled>Open my feed</button>
+  <p id="warning" class="warning" hidden></p>
+  <div id="problems" class="problems" hidden></div>
+
+  <p id="empty" class="empty" hidden>
+    No one yet. Open someone's profile on LinkedIn and click
+    <strong>+ Add to feed</strong>.
+  </p>
+  <ul id="people"></ul>
+
+  <script src="lib/feed.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
