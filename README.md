@@ -34,14 +34,21 @@ The extension does three things:
 
 It doesn't scrape, fetch or store any posts. LinkedIn shows them to you exactly as it does any search.
 
-## Install (developer mode)
+## Install
 
-1. Clone or download this repo.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the repo folder.
-4. Pin **Handpicked** to the toolbar.
+Handpicked isn't in the Chrome Web Store yet, so it's installed by hand:
 
-Works in Chrome, Edge, Brave and other Chromium browsers.
+1. Download `handpicked-<version>.zip` from the [latest release](https://github.com/abhishekpathak/handpicked-feed/releases/latest).
+2. Unzip it into a folder you'll keep. Chrome loads the extension from that folder, so if you move or delete it, the extension stops working.
+3. Open `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and pick the unzipped folder.
+5. Pin **Handpicked** to the toolbar.
+
+Works in Chrome, Edge, Brave, Arc and other Chromium browsers.
+
+**Updating:** download the new zip, unzip it over the same folder, then click the reload icon on Handpicked in `chrome://extensions`. Your saved people are kept.
+
+**From source:** clone this repo and load the repo folder the same way.
 
 ## Use
 
@@ -88,6 +95,12 @@ To see why something failed, open DevTools, set the console level to include **V
 
 ```sh
 deno test --allow-read test/   # or: node --test test/
+```
+
+To build a release zip (only the files the extension needs):
+
+```sh
+./scripts/package.sh   # writes dist/handpicked-<version>.zip
 ```
 
 The tests cover URL building and ID validation. Everything else is tested by loading the extension unpacked.
